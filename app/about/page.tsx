@@ -1,11 +1,18 @@
-"use client"
+"use client";
 
-import { useRef, useEffect } from "react"
-import { Award, Clock, Users, CheckCircle, Building, Globe } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { AnimatedTypography } from "@/components/animated-typography"
-import { motion, useInView } from "framer-motion"
-import { GallerySection } from "@/components/gallery-section"
+import { useRef, useEffect } from "react";
+import {
+  Award,
+  Clock,
+  Users,
+  CheckCircle,
+  Building,
+  Globe,
+} from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { AnimatedTypography } from "@/components/animated-typography";
+import { motion, useInView } from "framer-motion";
+import { GallerySection } from "@/components/gallery-section";
 
 // Gallery items data
 const galleryItems = [
@@ -67,37 +74,46 @@ const galleryItems = [
     alt: "Design process",
     caption: "Creating intuitive user experiences",
   },
-]
+];
 
 export default function AboutPage() {
   // Scroll to top when page loads
   useEffect(() => {
-    window.scrollTo(0, 0)
-  }, [])
+    window.scrollTo(0, 0);
+  }, []);
 
   // Refs for each section to trigger animations on scroll
-  const heroRef = useRef<HTMLDivElement>(null)
-  const storyRef = useRef<HTMLDivElement>(null)
-  const valuesRef = useRef<HTMLDivElement>(null)
-  const statsRef = useRef<HTMLDivElement>(null)
-  const ctaRef = useRef<HTMLDivElement>(null)
+  const heroRef = useRef<HTMLDivElement>(null);
+  const storyRef = useRef<HTMLDivElement>(null);
+  const valuesRef = useRef<HTMLDivElement>(null);
+  const statsRef = useRef<HTMLDivElement>(null);
+  const ctaRef = useRef<HTMLDivElement>(null);
 
   // Individual refs for each value card to trigger animations separately
-  const valueCard1Ref = useRef<HTMLDivElement>(null)
-  const valueCard2Ref = useRef<HTMLDivElement>(null)
-  const valueCard3Ref = useRef<HTMLDivElement>(null)
+  const valueCard1Ref = useRef<HTMLDivElement>(null);
+  const valueCard2Ref = useRef<HTMLDivElement>(null);
+  const valueCard3Ref = useRef<HTMLDivElement>(null);
 
   // Check if sections are in view
-  const heroInView = useInView(heroRef, { once: true, amount: 0.2 })
-  const storyInView = useInView(storyRef, { once: true, amount: 0.2 })
-  const valuesInView = useInView(valuesRef, { once: true, amount: 0.2 })
-  const statsInView = useInView(statsRef, { once: true, amount: 0.2 })
-  const ctaInView = useInView(ctaRef, { once: true, amount: 0.2 })
+  const heroInView = useInView(heroRef, { once: true, amount: 0.2 });
+  const storyInView = useInView(storyRef, { once: true, amount: 0.2 });
+  const valuesInView = useInView(valuesRef, { once: true, amount: 0.2 });
+  const statsInView = useInView(statsRef, { once: true, amount: 0.2 });
+  const ctaInView = useInView(ctaRef, { once: true, amount: 0.2 });
 
   // Check if individual value cards are in view
-  const valueCard1InView = useInView(valueCard1Ref, { once: true, amount: 0.2 })
-  const valueCard2InView = useInView(valueCard2Ref, { once: true, amount: 0.2 })
-  const valueCard3InView = useInView(valueCard3Ref, { once: true, amount: 0.2 })
+  const valueCard1InView = useInView(valueCard1Ref, {
+    once: true,
+    amount: 0.2,
+  });
+  const valueCard2InView = useInView(valueCard2Ref, {
+    once: true,
+    amount: 0.2,
+  });
+  const valueCard3InView = useInView(valueCard3Ref, {
+    once: true,
+    amount: 0.2,
+  });
 
   // Animation variants
   const containerVariants = {
@@ -109,7 +125,7 @@ export default function AboutPage() {
         delayChildren: 0.1,
       },
     },
-  }
+  };
 
   const itemVariants = {
     hidden: { opacity: 0, y: 20 },
@@ -118,7 +134,7 @@ export default function AboutPage() {
       y: 0,
       transition: { duration: 0.6 },
     },
-  }
+  };
 
   const cardVariants = {
     hidden: { opacity: 0, y: 30 },
@@ -129,32 +145,35 @@ export default function AboutPage() {
         duration: 0.6,
       },
     },
-  }
+  };
 
   // Values data
   const valuesData = [
     {
       icon: <Building className="h-8 w-8 text-primary" />,
       title: "Excellence",
-      description: "We strive for excellence in everything we do, from code quality to client communication.",
+      description:
+        "We strive for excellence in everything we do, from code quality to client communication.",
       ref: valueCard1Ref,
       inView: valueCard1InView,
     },
     {
       icon: <CheckCircle className="h-8 w-8 text-primary" />,
       title: "Integrity",
-      description: "We operate with transparency and honesty, building trust with our clients and partners.",
+      description:
+        "We operate with transparency and honesty, building trust with our clients and partners.",
       ref: valueCard2Ref,
       inView: valueCard2InView,
     },
     {
       icon: <Globe className="h-8 w-8 text-primary" />,
       title: "Innovation",
-      description: "We continuously explore new technologies and approaches to solve complex business challenges.",
+      description:
+        "We explore new technologies and approaches to solve complex business challenges.",
       ref: valueCard3Ref,
       inView: valueCard3InView,
     },
-  ]
+  ];
 
   return (
     <>
@@ -185,8 +204,12 @@ export default function AboutPage() {
                 SN Tech Business
               </span>
             </motion.h1>
-            <motion.p className="mb-8 text-xl text-gray-600" variants={itemVariants}>
-              Empowering businesses through innovative technology solutions since 2012.
+            <motion.p
+              className="mb-8 text-xl text-gray-600"
+              variants={itemVariants}
+            >
+              Empowering businesses through innovative technology solutions
+              since 2012.
             </motion.p>
           </motion.div>
         </div>
@@ -196,32 +219,47 @@ export default function AboutPage() {
       <section ref={storyRef} className="py-16 md:py-24">
         <div className="container mx-auto px-4">
           <div className="grid gap-16 md:grid-cols-2">
-            <motion.div variants={containerVariants} initial="hidden" animate={storyInView ? "visible" : "hidden"}>
-              <motion.h2 className="mb-6 text-3xl font-bold text-gray-900" variants={itemVariants}>
+            <motion.div
+              variants={containerVariants}
+              initial="hidden"
+              animate={storyInView ? "visible" : "hidden"}
+            >
+              <motion.h2
+                className="mb-6 text-3xl font-bold text-gray-900"
+                variants={itemVariants}
+              >
                 Our Story
               </motion.h2>
               <div className="space-y-4 text-gray-600">
                 <motion.p variants={itemVariants}>
-                  Founded in 2012, SN Tech Business Solutions began as a small team of passionate technologists with a
-                  vision to transform how businesses leverage technology. What started as a boutique consulting firm has
-                  grown into a global technology provider serving clients across multiple industries.
+                  Founded in 2012, SN Tech Business Solutions began as a small
+                  team of passionate technologists with a vision to transform
+                  how businesses leverage technology. What started as a boutique
+                  consulting firm has grown into a global technology provider
+                  serving clients across multiple industries.
                 </motion.p>
                 <motion.p variants={itemVariants}>
-                  Our journey has been defined by continuous innovation, technical excellence, and an unwavering
-                  commitment to client success. Through economic ups and downs, technological shifts, and market
-                  changes, we've remained focused on delivering solutions that create real business value.
+                  Our journey has been defined by continuous innovation,
+                  technical excellence, and an unwavering commitment to client
+                  success. Through economic ups and downs, technological shifts,
+                  and market changes, we've remained focused on delivering
+                  solutions that create real business value.
                 </motion.p>
                 <motion.p variants={itemVariants}>
-                  Today, SN Tech Business Solutions employs over 200 technology experts across 6 countries, serving more
-                  than 500 clients worldwide. Despite our growth, we've maintained our founding principles: technical
-                  excellence, client-first approach, and a culture of innovation.
+                  Today, SN Tech Business Solutions employs over 200 technology
+                  experts across 6 countries, serving more than 500 clients
+                  worldwide. Despite our growth, we've maintained our founding
+                  principles: technical excellence, client-first approach, and a
+                  culture of innovation.
                 </motion.p>
               </div>
             </motion.div>
             <motion.div
               className="flex items-center justify-center"
               initial={{ opacity: 0, x: 50 }}
-              animate={storyInView ? { opacity: 1, x: 0 } : { opacity: 0, x: 50 }}
+              animate={
+                storyInView ? { opacity: 1, x: 0 } : { opacity: 0, x: 50 }
+              }
               transition={{ duration: 0.6, delay: 0.3 }}
             >
               <div className="relative">
@@ -246,12 +284,19 @@ export default function AboutPage() {
             initial="hidden"
             animate={valuesInView ? "visible" : "hidden"}
           >
-            <motion.h2 className="mb-4 text-3xl font-bold text-gray-900" variants={itemVariants}>
+            <motion.h2
+              className="mb-4 text-3xl font-bold text-gray-900"
+              variants={itemVariants}
+            >
               Our Mission & Values
             </motion.h2>
-            <motion.p className="mb-16 text-lg text-gray-600" variants={itemVariants}>
-              Our mission is to empower businesses through technology, providing solutions that drive growth,
-              efficiency, and competitive advantage in an increasingly digital world.
+            <motion.p
+              className="mb-16 text-lg text-gray-600"
+              variants={itemVariants}
+            >
+              Our mission is to empower businesses through technology, providing
+              solutions that drive growth, efficiency, and competitive advantage
+              in an increasingly digital world.
             </motion.p>
           </motion.div>
 
@@ -268,7 +313,9 @@ export default function AboutPage() {
                   <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-primary/10">
                     {value.icon}
                   </div>
-                  <h3 className="mb-3 text-xl font-bold text-gray-900">{value.title}</h3>
+                  <h3 className="mb-3 text-xl font-bold text-gray-900">
+                    {value.title}
+                  </h3>
                   <p className="text-gray-600">{value.description}</p>
                 </motion.div>
               </div>
@@ -317,7 +364,9 @@ export default function AboutPage() {
                 <div className="mb-4 flex h-20 w-20 items-center justify-center rounded-full bg-primary/10 text-primary">
                   {stat.icon}
                 </div>
-                <h3 className="mb-2 text-4xl font-bold text-gray-900">{stat.value}</h3>
+                <h3 className="mb-2 text-4xl font-bold text-gray-900">
+                  {stat.value}
+                </h3>
                 <p className="text-lg text-gray-600">{stat.label}</p>
               </motion.div>
             ))}
@@ -326,23 +375,43 @@ export default function AboutPage() {
       </section>
 
       {/* Footer CTA */}
-      <section ref={ctaRef} className="bg-gradient-to-r from-primary to-primary/80 py-16 text-white">
+      <section
+        ref={ctaRef}
+        className="bg-gradient-to-r from-primary to-primary/80 py-16 text-white"
+      >
         <div className="container mx-auto px-4 text-center">
-          <motion.div variants={containerVariants} initial="hidden" animate={ctaInView ? "visible" : "hidden"}>
-            <motion.h2 className="mb-6 text-3xl font-bold" variants={itemVariants}>
+          <motion.div
+            variants={containerVariants}
+            initial="hidden"
+            animate={ctaInView ? "visible" : "hidden"}
+          >
+            <motion.h2
+              className="mb-6 text-3xl font-bold"
+              variants={itemVariants}
+            >
               Ready to work with us?
             </motion.h2>
-            <motion.p className="mb-8 text-lg text-white/90" variants={itemVariants}>
-              Contact our team today to discuss how we can help your business succeed.
+            <motion.p
+              className="mb-8 text-lg text-white/90"
+              variants={itemVariants}
+            >
+              Contact our team today to discuss how we can help your business
+              succeed.
             </motion.p>
             <motion.div variants={itemVariants}>
-              <a href="https://api.whatsapp.com/send?phone=916238687692" target="_blank" rel="noopener noreferrer">
-                <Button className="bg-white text-primary hover:bg-white/90">Contact Us</Button>
+              <a
+                href="https://api.whatsapp.com/send?phone=916238687692"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Button className="bg-white text-primary hover:bg-white/90">
+                  Contact Us
+                </Button>
               </a>
             </motion.div>
           </motion.div>
         </div>
       </section>
     </>
-  )
+  );
 }
