@@ -1,162 +1,157 @@
-"use client"
+"use client";
 
-import { useState } from "react"
-import { motion } from "framer-motion"
-import { Check, X, MessageCircle } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { AnimateIn } from "@/components/framer-animations"
-import { cn } from "@/lib/utils"
-
-type BillingCycle = "monthly" | "yearly"
+import { useState } from "react";
+import { motion } from "framer-motion";
+import { Check, MessageCircle } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { AnimateIn } from "@/components/framer-animations";
+import { cn } from "@/lib/utils";
 
 interface PricingPlan {
-  name: string
-  description: string
-  price: {
-    monthly: number
-    yearly: number
-  }
-  features: {
-    included: string[]
-    excluded: string[]
-  }
-  cta: string
-  popular?: boolean
+  name: string;
+  type: string;
+  description: string;
+  price: number;
+  currency: string;
+  features: string[];
+  cta: string;
+  popular?: boolean;
 }
 
 const pricingPlans: PricingPlan[] = [
   {
-    name: "Starter",
-    description: "Perfect for small businesses just getting started",
-    price: {
-      monthly: 49,
-      yearly: 39,
-    },
-    features: {
-      included: [
-        "Basic website development",
-        "5 email accounts",
-        "1GB cloud storage",
-        "Standard support (24/48h)",
-        "Monthly performance report",
-      ],
-      excluded: [
-        "Custom software development",
-        "Database management",
-        "Advanced security",
-        "Dedicated account manager",
-      ],
-    },
-    cta: "Get Started",
+    name: "Basic",
+    type: "(Single Store)",
+    description: "Perfect for small jewellery retailers just getting started",
+    price: 40000,
+    currency: "Rs.",
+    features: [
+      "Sales",
+      "Purchase",
+      "Advance",
+      "GST Reports",
+      "Bulk Barcode",
+      "Payment & Receipts",
+      "Smith Liability",
+      "Standard Reports",
+      "Standard Security",
+    ],
+    cta: "Try it now",
   },
   {
-    name: "Professional",
-    description: "Ideal for growing businesses with expanding needs",
-    price: {
-      monthly: 99,
-      yearly: 79,
-    },
-    features: {
-      included: [
-        "Advanced website development",
-        "20 email accounts",
-        "10GB cloud storage",
-        "Priority support (12/24h)",
-        "Weekly performance reports",
-        "Database management",
-        "Basic security package",
-      ],
-      excluded: ["Custom software development", "Dedicated account manager"],
-    },
-    cta: "Go Professional",
+    name: "Premium",
+    type: "(Single Store)",
+    description: "For large jewellery retailers with complex requirements",
+    price: 200000,
+    currency: "Rs.",
+    features: [
+      "Mobile Application",
+      "Purchase + Sale",
+      "Multi Branch Connection",
+      "Bulk Stock + Barcoding",
+      "Premium Security",
+      "Finance & Operations",
+      "Advance + Scheme Management",
+      "Premium Dashboards",
+      "Custom Reports",
+      "Premium Security",
+    ],
+    cta: "Try it now",
     popular: true,
   },
   {
-    name: "Enterprise",
-    description: "For large organizations with complex requirements",
-    price: {
-      monthly: 199,
-      yearly: 159,
-    },
-    features: {
-      included: [
-        "Custom website development",
-        "Unlimited email accounts",
-        "50GB cloud storage",
-        "24/7 premium support",
-        "Daily performance reports",
-        "Advanced database management",
-        "Enterprise security package",
-        "Custom software development",
-        "Dedicated account manager",
-      ],
-      excluded: [],
-    },
-    cta: "Contact Sales",
+    name: "Standard",
+    type: "(Single Store)",
+    description: "Ideal for growing jewellery retailers with expanding needs",
+    price: 85000,
+    currency: "Rs.",
+    features: [
+      "Purchase + Barcoding",
+      "Finance & Operations",
+      "Advance + Scheme Management",
+      "Custom Reports",
+      "Bulk Stock + Barcoding",
+      "Smith Liability",
+      "GST Reports",
+      "Enhanced Security",
+    ],
+    cta: "Try it now",
   },
-]
+];
 
 export function PricingSection() {
-  const [billingCycle, setBillingCycle] = useState<BillingCycle>("monthly")
-
-  const toggleBillingCycle = () => {
-    setBillingCycle(billingCycle === "monthly" ? "yearly" : "monthly")
-  }
-
-  const yearlyDiscount = 20 // 20% discount for yearly billing
+  const [pricingType, setPricingType] = useState<"single" | "amc">("single");
 
   // Function to handle WhatsApp integration
-  const handleWhatsAppContact = (planName: string, price: number) => {
-    const phoneNumber = "916238687692"
-    const message = `Hello! I'm interested in the ${planName} plan at $${price}/month${billingCycle === "yearly" ? " (yearly billing)" : ""}. Can you provide more information?`
+  const handleWhatsAppContact = (
+    planName: string,
+    price: number,
+    currency: string
+  ) => {
+    const phoneNumber = "916238687692";
+    const message = `Hello! I'm interested in the ${planName} plan at ${currency}${price.toLocaleString(
+      "en-US"
+    )}${
+      pricingType === "amc" ? " with 15% AMC" : ""
+    }. Can you provide more information?`;
 
     // Encode the message for URL
-    const encodedMessage = encodeURIComponent(message)
+    const encodedMessage = encodeURIComponent(message);
 
     // Create the WhatsApp API URL
-    const whatsappUrl = `https://api.whatsapp.com/send?phone=${phoneNumber}&text=${encodedMessage}`
+    const whatsappUrl = `https://api.whatsapp.com/send?phone=${phoneNumber}&text=${encodedMessage}`;
 
     // Open WhatsApp in a new tab
-    window.open(whatsappUrl, "_blank")
-  }
+    window.open(whatsappUrl, "_blank");
+  };
 
   return (
     <section className="bg-white py-20">
       <div className="container mx-auto px-4 md:px-6 lg:px-8">
-        <AnimateIn direction="up" className="mb-12 text-center">
-          <h2 className="mb-4 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">Transparent Pricing</h2>
-          <p className="mx-auto max-w-2xl text-lg text-gray-600">
-            Choose the perfect plan for your business needs with no hidden fees
+        <AnimateIn direction="up" className="mb-4 text-center">
+          <p className="text-lg font-medium text-gray-600">
+            Jewellery Retail Software
           </p>
         </AnimateIn>
 
-        {/* Billing Toggle */}
-        <AnimateIn direction="up" delay={0.1} className="mb-12 flex justify-center">
-          <div className="flex items-center rounded-full bg-gray-100 p-1">
+        <AnimateIn direction="up" className="mb-4 text-center">
+          <h2 className="mb-4 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
+            Choose Your Software Packs
+          </h2>
+        </AnimateIn>
+
+        <AnimateIn direction="up" className="mb-8 text-center">
+          <p className="mx-auto max-w-2xl text-lg text-gray-600">
+            Choose the perfect software package that fits your needs and budget.
+            Compare features in our Basic, Standard, and Premium plans to find
+            the best option for you.
+          </p>
+        </AnimateIn>
+
+        {/* Toggle Button */}
+        <AnimateIn direction="up" className="mb-12 flex justify-center">
+          <div className="inline-flex items-center rounded-full bg-primary p-1">
             <button
-              onClick={() => setBillingCycle("monthly")}
+              onClick={() => setPricingType("single")}
               className={cn(
-                "relative rounded-full px-5 py-2 text-sm font-medium transition-all",
-                billingCycle === "monthly"
-                  ? "bg-white text-purple-900 shadow-sm"
-                  : "bg-transparent text-gray-600 hover:text-gray-900",
+                "rounded-full px-6 py-2 text-sm font-medium transition-colors",
+                pricingType === "single"
+                  ? "bg-amber-400 text-gray-900"
+                  : "text-white hover:text-amber-100"
               )}
             >
-              Monthly
+              Single Store
             </button>
             <button
-              onClick={() => setBillingCycle("yearly")}
+              onClick={() => setPricingType("amc")}
               className={cn(
-                "relative rounded-full px-4 py-2 text-sm font-medium transition-all",
-                billingCycle === "yearly"
-                  ? "bg-white text-purple-900 shadow-sm"
-                  : "bg-transparent text-gray-600 hover:text-gray-900",
+                "rounded-full px-6 py-2 text-sm font-medium transition-colors",
+                pricingType === "amc"
+                  ? "bg-amber-400 text-gray-900"
+                  : "text-white hover:text-amber-100"
               )}
             >
-              Yearly
-              <span className="absolute -right-2 -top-2 rounded-full bg-green-500 px-2 py-0.5 text-xs font-semibold text-white">
-                -{yearlyDiscount}%
-              </span>
+              15% AMC
             </button>
           </div>
         </AnimateIn>
@@ -169,7 +164,8 @@ export function PricingSection() {
                 whileHover={{ y: -5 }}
                 className={cn(
                   "pricing-card relative flex h-full flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white p-8 shadow-sm transition-all duration-300",
-                  plan.popular && "border-primary/20 shadow-lg shadow-primary/10",
+                  plan.popular &&
+                    "border-primary/20 shadow-lg shadow-primary/10"
                 )}
               >
                 {/* Animated gradient overlay */}
@@ -182,57 +178,61 @@ export function PricingSection() {
                 )}
 
                 <div className="mb-6">
-                  <h3 className="mb-2 text-xl font-bold text-gray-900">{plan.name}</h3>
-                  <p className="text-sm text-gray-600">{plan.description}</p>
+                  <h3 className="mb-1 text-xl font-bold text-gray-900">
+                    {plan.name}
+                  </h3>
+                  <p className="text-sm text-gray-500">{plan.type}</p>
+                  <p className="mt-2 text-sm text-gray-600">
+                    {plan.description}
+                  </p>
                 </div>
 
                 <div className="mb-6">
                   <div className="flex items-end">
-                    <span className="text-4xl font-bold text-gray-900">
-                      ${billingCycle === "monthly" ? plan.price.monthly : plan.price.yearly}
+                    <span className="text-xl font-medium text-gray-900">
+                      {plan.currency}
                     </span>
-                    <span className="ml-1 text-gray-600">/month</span>
+                    <span className="text-4xl font-bold text-gray-900">
+                      {pricingType === "amc"
+                        ? Math.round(plan.price * 1.15).toLocaleString("en-US")
+                        : plan.price.toLocaleString("en-US")}
+                    </span>
                   </div>
-                  {billingCycle === "yearly" && (
-                    <p className="mt-1 text-sm text-green-600">Billed annually (${plan.price.yearly * 12}/year)</p>
+                  {pricingType === "amc" && (
+                    <p className="mt-1 text-sm text-green-600">
+                      Includes 15% Annual Maintenance Contract
+                    </p>
                   )}
                 </div>
 
                 <div className="mb-6 flex-grow">
-                  <p className="mb-2 font-medium text-gray-900">Included features:</p>
+                  <p className="mb-2 font-medium text-gray-900">
+                    Included features:
+                  </p>
                   <ul className="mb-4 space-y-2">
-                    {plan.features.included.map((feature) => (
-                      <li key={feature} className="flex items-start">
+                    {plan.features.map((feature, idx) => (
+                      <li key={feature + idx} className="flex items-start">
                         <Check className="mr-2 h-5 w-5 shrink-0 text-green-500" />
                         <span className="text-sm text-gray-600">{feature}</span>
                       </li>
                     ))}
                   </ul>
-
-                  {plan.features.excluded.length > 0 && (
-                    <>
-                      <p className="mb-2 font-medium text-gray-900">Not included:</p>
-                      <ul className="space-y-2">
-                        {plan.features.excluded.map((feature) => (
-                          <li key={feature} className="flex items-start">
-                            <X className="mr-2 h-5 w-5 shrink-0 text-gray-400" />
-                            <span className="text-sm text-gray-500">{feature}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </>
-                  )}
                 </div>
 
                 <Button
                   className={cn(
                     "mt-auto flex w-full items-center justify-center gap-2",
-                    plan.popular ? "bg-primary hover:bg-primary/90" : "bg-gray-900 hover:bg-gray-800",
+                    plan.popular
+                      ? "bg-primary hover:bg-primary/90"
+                      : "bg-gray-900 hover:bg-gray-800"
                   )}
                   onClick={() =>
                     handleWhatsAppContact(
                       plan.name,
-                      billingCycle === "monthly" ? plan.price.monthly : plan.price.yearly,
+                      pricingType === "amc"
+                        ? Math.round(plan.price * 1.15)
+                        : plan.price,
+                      plan.currency
                     )
                   }
                 >
@@ -269,23 +269,28 @@ export function PricingSection() {
           position: relative;
           overflow: hidden;
         }
-        
+
         .pricing-card::before {
-          content: '';
+          content: "";
           position: absolute;
           top: 0;
           left: -100%;
           width: 100%;
           height: 100%;
-          background: linear-gradient(90deg, transparent, rgba(109, 8, 56, 0.2), transparent);
+          background: linear-gradient(
+            90deg,
+            transparent,
+            rgba(109, 8, 56, 0.2),
+            transparent
+          );
           transition: left 0.5s ease;
           z-index: -1;
         }
-        
+
         .pricing-card:hover::before {
           animation: gradientSlide 2s ease forwards;
         }
-        
+
         @keyframes gradientSlide {
           0% {
             left: -100%;
@@ -299,5 +304,5 @@ export function PricingSection() {
         }
       `}</style>
     </section>
-  )
+  );
 }

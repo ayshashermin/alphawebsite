@@ -35,19 +35,17 @@ export function FloatingNavbar() {
         className={cn(
           "fixed left-0 right-0 top-0 z-40 transition-all duration-300",
           scrolled
-            ? "lg:bg-white/90 lg:backdrop-blur-md lg:shadow-md lg:py-4 bg-white py-4"
+            ? "lg:bg-white/90 lg:backdrop-blur-md lg:shadow-md lg:py-4 bg-primary py-4"
             : "bg-transparent py-6"
         )}
       >
         <div className="container mx-auto flex items-center justify-between px-4 md:px-6 lg:px-8">
           <Link href="/" className="flex items-center">
             <img
-              src="/sn-tech-logo.png"
+              src={scrolled ? "/sn-tech-logo.png" : "/sn-tech-logo-white.png"}
               alt="SN Tech Business Solutions"
-              className={cn(
-                "h-12 md:h-14 transition-opacity",
-                scrolled ? "lg:opacity-100" : "opacity-90"
-              )}
+              className="h-12 md:h-14 transition-all duration-300 object-contain w-auto"
+              style={{ maxWidth: "220px" }}
             />
           </Link>
 

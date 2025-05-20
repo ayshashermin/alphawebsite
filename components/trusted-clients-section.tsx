@@ -99,12 +99,10 @@ const clientLogos = [
 
 type TrustedClientsSectionProps = {
   ctaButtonUrl: string;
-  ctaButtonText?: string;
 };
 
 export function TrustedClientsSection({
   ctaButtonUrl,
-  ctaButtonText = "Read Success Stories",
 }: TrustedClientsSectionProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const isInView = useInView(containerRef, { once: true, amount: 0.2 });
@@ -168,7 +166,7 @@ export function TrustedClientsSection({
             className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl"
             variants={textVariants}
           >
-            Trusted by leaders
+            Trusted by our clients
           </motion.h2>
 
           <motion.p
@@ -248,16 +246,6 @@ export function TrustedClientsSection({
             ))}
           </div>
         </div>
-
-        {/* CTA Button */}
-        <motion.div className="text-center" variants={textVariants}>
-          <a href={ctaButtonUrl} target="_blank" rel="noopener noreferrer">
-            <Button className="rounded-full bg-gray-900 px-6 py-2 text-white hover:bg-gray-800 group">
-              {ctaButtonText}
-              <ArrowRight className="ml-2 h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
-            </Button>
-          </a>
-        </motion.div>
       </motion.div>
 
       {/* CSS for the infinite carousel animation */}

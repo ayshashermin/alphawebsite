@@ -50,10 +50,7 @@ export default function Home() {
       <PricingSection />
 
       {/* Trusted Clients Section with Infinite Scroll - Moved below pricing */}
-      <TrustedClientsSection
-        ctaButtonUrl="https://api.whatsapp.com/send?phone=916238687692"
-        ctaButtonText="Read Success Stories"
-      />
+      <TrustedClientsSection ctaButtonUrl="https://api.whatsapp.com/send?phone=916238687692" />
 
       {/* Testimonials */}
       <section className="bg-gray-50 py-16">

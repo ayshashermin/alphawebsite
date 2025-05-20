@@ -1,18 +1,25 @@
-"use client"
+"use client";
 
-import { Facebook, Linkedin, MapPin, Phone, Twitter } from "lucide-react"
-import Link from "next/link"
+import { Facebook, Linkedin, MapPin, Phone, Twitter } from "lucide-react";
+import Link from "next/link";
 
 export function SiteFooter() {
   return (
     <footer className="bg-[#111827] text-white">
-      <div className="container mx-auto px-4 py-12">
+      <div className="container mx-auto py-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
           <div>
             <div className="mb-4">
-              <img src="/sn-tech-logo.png" alt="SN Tech Business Solutions" className="h-16" />
+              <img
+                src="/sn-tech-logo.png"
+                alt="SN Tech Business Solutions"
+                className="h-16"
+              />
             </div>
-            <p className="mb-4">Innovative IT solutions that transform your business operations and drive growth.</p>
+            <p className="mb-4">
+              Innovative IT solutions that transform your business operations
+              and drive growth.
+            </p>
             <div className="flex space-x-4">
               <a href="#" className="hover:text-primary transition-colors">
                 <Facebook className="h-5 w-5" />
@@ -93,7 +100,7 @@ export function SiteFooter() {
             <div className="space-y-4">
               <div>
                 <div className="flex items-start">
-                  <MapPin className="h-5 w-5 mr-2 mt-1 text-primary" />
+                  <MapPin className="h-5 w-5 mr-2 mt-1 text-white" />
                   <div>
                     <p className="font-medium">Head Office</p>
                     <p>Near South Indian Bank</p>
@@ -101,8 +108,11 @@ export function SiteFooter() {
                   </div>
                 </div>
                 <div className="flex items-center mt-2 ml-7">
-                  <Phone className="h-4 w-4 mr-2 text-primary" />
-                  <a href="tel:+919633126408" className="hover:text-primary transition-colors">
+                  <Phone className="h-4 w-4 mr-2 text-white" />
+                  <a
+                    href="tel:+919633126408"
+                    className="hover:text-primary transition-colors"
+                  >
                     +91 96331 26408
                   </a>
                 </div>
@@ -110,7 +120,7 @@ export function SiteFooter() {
 
               <div>
                 <div className="flex items-start">
-                  <MapPin className="h-5 w-5 mr-2 mt-1 text-primary" />
+                  <MapPin className="h-5 w-5 mr-2 mt-1 text-white" />
                   <div>
                     <p className="font-medium">Calicut Office</p>
                     <p>Near Water Authority</p>
@@ -118,8 +128,11 @@ export function SiteFooter() {
                   </div>
                 </div>
                 <div className="flex items-center mt-2 ml-7">
-                  <Phone className="h-4 w-4 mr-2 text-primary" />
-                  <a href="tel:04952062068" className="hover:text-primary transition-colors">
+                  <Phone className="h-4 w-4 mr-2 text-white" />
+                  <a
+                    href="tel:04952062068"
+                    className="hover:text-primary transition-colors"
+                  >
                     0495 206 2068
                   </a>
                 </div>
@@ -152,5 +165,5 @@ export function SiteFooter() {
         </div>
       </div>
     </footer>
-  )
+  );
 }

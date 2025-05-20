@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { HashLoader } from "react-spinners"; // <-- Import HashLoader
 
 export function AnimatedLoader() {
   const [loading, setLoading] = useState(true);
@@ -54,17 +53,26 @@ export function AnimatedLoader() {
               transition={{ duration: 0.5, ease: "easeOut" }}
               className="mb-8"
             >
-              <HashLoader
-                className="h-20 md:h-24"
-                color="#ffffff"
-                size={80}
-                speedMultiplier={1.5}
-                cssOverride={{
-                  display: "block",
-                  margin: "0 auto",
-                  borderColor: "transparent",
-                }}
-              />
+              <div className="relative">
+                <motion.div
+                  // Make the border larger and farther from the logo
+                  className="absolute -inset-3 md:-inset-4 rounded-full border-2 border-white/30"
+                  animate={{
+                    scale: [1, 1.1, 1],
+                    opacity: [1, 0.8, 1],
+                  }}
+                  transition={{
+                    duration: 2,
+                    repeat: Number.POSITIVE_INFINITY,
+                    ease: "easeInOut",
+                  }}
+                />
+                <img
+                  src="/sn-tech-logo-white.png"
+                  alt="SN Tech Business Solutions"
+                  className="h-16 md:h-20" // reduced from h-20 md:h-24
+                />
+              </div>
             </motion.div>
 
             {/* Progress Bar - Simplified */}
@@ -84,6 +92,7 @@ export function AnimatedLoader() {
               animate={{ opacity: 1 }}
               transition={{ delay: 0.3, duration: 0.5 }}
             >
+              <span className="text-sm">Loading</span>
               <motion.span
                 animate={{ opacity: [0, 1, 0] }}
                 transition={{
