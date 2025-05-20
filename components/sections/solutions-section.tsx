@@ -169,7 +169,7 @@ export function SolutionsSection() {
         "Enhanced customer relationship management",
         "Streamlined billing and invoicing",
       ],
-      image: "/client-logo-kiora.png",
+      image: "/jewellery-retail.png",
     },
     {
       title: "HRMS",

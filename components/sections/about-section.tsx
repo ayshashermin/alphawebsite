@@ -141,18 +141,19 @@ export function AboutSection() {
                 variants={itemVariants}
                 className="mb-6 text-lg text-gray-600"
               >
-                Founded in 2012, SN Tech Business Solutions has grown from a
-                small startup to a leading technology provider serving clients
-                across the globe. Our journey has been defined by innovation,
-                excellence, and a relentless focus on client success.
+                SN Tech Group, established in 2021, is a growing technology
+                company with a strong presence in both India and the UAE. We
+                proudly serve over 50 satisfied clients across various
+                industries and are continuously expanding our reach to customers
+                around the globe.
               </motion.p>
               <motion.p
                 variants={itemVariants}
                 className="mb-8 text-lg text-gray-600"
               >
-                Our mission is to empower businesses through technology,
-                providing solutions that drive growth, efficiency, and
-                competitive advantage in an increasingly digital world.
+                Our commitment to innovation, quality, and customer satisfaction
+                drives us to deliver reliable tech solutions that make a global
+                impact.
               </motion.p>
             </motion.div>
 

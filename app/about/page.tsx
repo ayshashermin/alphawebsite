@@ -232,25 +232,16 @@ export default function AboutPage() {
               </motion.h2>
               <div className="space-y-4 text-gray-600">
                 <motion.p variants={itemVariants}>
-                  Founded in 2012, SN Tech Business Solutions began as a small
-                  team of passionate technologists with a vision to transform
-                  how businesses leverage technology. What started as a boutique
-                  consulting firm has grown into a global technology provider
-                  serving clients across multiple industries.
+                  SN Tech Group, established in 2021, is a growing technology
+                  company with a strong presence in both India and the UAE. We
+                  proudly serve over 50 satisfied clients across various
+                  industries and are continuously expanding our reach to
+                  customers around the globe.
                 </motion.p>
                 <motion.p variants={itemVariants}>
-                  Our journey has been defined by continuous innovation,
-                  technical excellence, and an unwavering commitment to client
-                  success. Through economic ups and downs, technological shifts,
-                  and market changes, we've remained focused on delivering
-                  solutions that create real business value.
-                </motion.p>
-                <motion.p variants={itemVariants}>
-                  Today, SN Tech Business Solutions employs over 200 technology
-                  experts across 6 countries, serving more than 500 clients
-                  worldwide. Despite our growth, we've maintained our founding
-                  principles: technical excellence, client-first approach, and a
-                  culture of innovation.
+                  Our commitment to innovation, quality, and customer
+                  satisfaction drives us to deliver reliable tech solutions that
+                  make a global impact
                 </motion.p>
               </div>
             </motion.div>
