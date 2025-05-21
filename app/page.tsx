@@ -93,14 +93,14 @@ export default function Home() {
                   <StaggerItem>
                     <div className="flex items-center">
                       <Phone className="mr-4 h-5 w-5 text-primary" />
-                      <span className="text-gray-700">+1 (555) 123-4567</span>
+                      <span className="text-gray-700">+91 96331 26408</span>
                     </div>
                   </StaggerItem>
                   <StaggerItem>
                     <div className="flex items-center">
                       <Mail className="mr-4 h-5 w-5 text-primary" />
                       <span className="text-gray-700">
-                        info@sntechbusiness.com
+                        sntechbusiness2024@gmail.com
                       </span>
                     </div>
                   </StaggerItem>

@@ -1,24 +1,24 @@
-"use client"
+"use client";
 
-import type React from "react"
+import type React from "react";
 
-import { useRef, useEffect } from "react"
-import { motion, useInView } from "framer-motion"
-import { ArrowRight, CheckCircle, ArrowLeft } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { AnimatedTypography } from "@/components/animated-typography"
-import Link from "next/link"
+import { useRef, useEffect } from "react";
+import { motion, useInView } from "framer-motion";
+import { ArrowRight, CheckCircle, ArrowLeft } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { AnimatedTypography } from "@/components/animated-typography";
+import Link from "next/link";
 
 // Define the solution type
 interface Solution {
-  id: string
-  title: string
-  description: string
-  longDescription: string
-  benefits: string[]
-  features: string[]
-  image: string
-  icon?: React.ReactNode
+  id: string;
+  title: string;
+  description: string;
+  longDescription: string;
+  benefits: string[];
+  features: string[];
+  image: string;
+  icon?: React.ReactNode;
 }
 
 // All solutions data
@@ -26,7 +26,8 @@ const allSolutions: Solution[] = [
   {
     id: "jewellery-retail",
     title: "Jewellery Retail",
-    description: "Specialized software designed to streamline and optimize operations in jewelry retail businesses.",
+    description:
+      "Specialized software designed to streamline and optimize operations in jewelry retail businesses.",
     longDescription:
       "Our Jewellery Retail software is a specialized tool designed to streamline and optimize operations in jewelry businesses. It provides comprehensive solutions for inventory tracking, billing, customer management, gold/silver weight-based pricing, and integrations for e-commerce or accounting. Designed specifically for the unique needs of jewelry retailers, our software helps you manage your business more efficiently while providing exceptional customer service.",
     benefits: [
@@ -45,12 +46,13 @@ const allSolutions: Solution[] = [
       "E-commerce platform integration",
       "Detailed reporting and analytics",
     ],
-    image: "/client-logo-kiora.png",
+    image: "/jewellery-retail.png",
   },
   {
     id: "chitflow-application",
     title: "Chitflow Application",
-    description: "Empowers businesses to effortlessly track and manage clients' varied monthly payment schemes.",
+    description:
+      "Empowers businesses to effortlessly track and manage clients' varied monthly payment schemes.",
     longDescription:
       "Our Chitflow Application empowers businesses to effortlessly track and manage clients' varied monthly payment schemes. With an intuitive dashboard and robust search, Chitflow replaces cumbersome spreadsheets giving you clear visibility and control over every subscription. The system allows you to visualize total collections, upcoming dues, and client-wise breakdown in real time, define and assign multiple payment plans per client—each with its own amount, duration, and billing cycle, and send SMS or email alerts to clients ahead of due dates, reducing late payments and follow-up overhead.",
     benefits: [
@@ -74,7 +76,8 @@ const allSolutions: Solution[] = [
   {
     id: "ticketing-system",
     title: "Ticketing System",
-    description: "A streamlined platform designed to help businesses manage internal and external issues with ease.",
+    description:
+      "A streamlined platform designed to help businesses manage internal and external issues with ease.",
     longDescription:
       "Our Ticketing System is a streamlined platform designed to help businesses manage internal and external issues with ease. Whether it's employee requests or client complaints, every ticket is tracked, assigned, and resolved efficiently ensuring no problem goes unnoticed. The system automatically assigns tickets to the relevant department based on the issue type, allows users to track the progress of their tickets from creation to resolution, and provides a centralized panel for managing all tickets, users, and response time analytics.",
     benefits: [
@@ -148,7 +151,8 @@ const allSolutions: Solution[] = [
   {
     id: "hrms",
     title: "HRMS",
-    description: "Digital tool designed to manage, automate, and streamline HR processes within an organization.",
+    description:
+      "Digital tool designed to manage, automate, and streamline HR processes within an organization.",
     longDescription:
       "Our HRMS (Human Resource Management System) software is a digital tool designed to manage, automate, and streamline HR processes within an organization. It enhances efficiency by centralizing employee data and facilitating key HR functions, such as payroll, recruitment, performance evaluation, and compliance. Our comprehensive solution helps HR departments reduce administrative burden, improve employee experience, and ensure regulatory compliance across all aspects of human resource management.",
     benefits: [
@@ -167,12 +171,13 @@ const allSolutions: Solution[] = [
       "Performance evaluation system",
       "Compliance monitoring and reporting",
     ],
-    image: "/team-member-1.png",
+    image: "/hrms.jpeg",
   },
   {
     id: "crm",
     title: "CRM",
-    description: "Tool that helps businesses manage interactions with current and potential customers.",
+    description:
+      "Tool that helps businesses manage interactions with current and potential customers.",
     longDescription:
       "Our CRM (Customer Relationship Management) software is a powerful tool that helps businesses manage interactions with current and potential customers. It centralizes customer data, streamlines communication, and enhances sales, marketing, and customer support processes. Our solution provides a 360-degree view of customer interactions, enabling businesses to build stronger relationships, improve customer satisfaction, and drive sales growth through data-driven insights and automated workflows.",
     benefits: [
@@ -221,7 +226,8 @@ const allSolutions: Solution[] = [
   {
     id: "mobile-application",
     title: "Mobile Application",
-    description: "Custom software programs designed to run on mobile devices like smartphones or tablets.",
+    description:
+      "Custom software programs designed to run on mobile devices like smartphones or tablets.",
     longDescription:
       "Our Mobile Application development services create software programs designed to run seamlessly on mobile devices like smartphones or tablets. We develop custom mobile apps that serve various purposes, from productivity and communication to e-commerce, customer engagement, and entertainment. Our development team creates native apps for both Android and iOS platforms, as well as cross-platform solutions, ensuring your business can reach customers wherever they are with intuitive, feature-rich mobile experiences.",
     benefits: [
@@ -292,12 +298,12 @@ const allSolutions: Solution[] = [
     ],
     image: "/developer-activity.png",
   },
-]
+];
 
 // Solution Card Component
 function SolutionCard({ solution }: { solution: Solution }) {
-  const cardRef = useRef<HTMLDivElement>(null)
-  const isInView = useInView(cardRef, { once: true, amount: 0.2 })
+  const cardRef = useRef<HTMLDivElement>(null);
+  const isInView = useInView(cardRef, { once: true, amount: 0.2 });
 
   return (
     <motion.div
@@ -314,7 +320,9 @@ function SolutionCard({ solution }: { solution: Solution }) {
           className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
-        <h3 className="absolute bottom-4 left-4 text-xl font-bold text-white">{solution.title}</h3>
+        <h3 className="absolute bottom-4 left-4 text-xl font-bold text-white">
+          {solution.title}
+        </h3>
       </div>
       <div className="p-6">
         <p className="mb-4 text-gray-600">{solution.description}</p>
@@ -336,20 +344,20 @@ function SolutionCard({ solution }: { solution: Solution }) {
         </a>
       </div>
     </motion.div>
-  )
+  );
 }
 
 export default function SolutionsPage() {
-  const heroRef = useRef<HTMLDivElement>(null)
-  const isHeroInView = useInView(heroRef, { once: true, amount: 0.2 })
+  const heroRef = useRef<HTMLDivElement>(null);
+  const isHeroInView = useInView(heroRef, { once: true, amount: 0.2 });
 
   // All solutions
-  const displaySolutions = allSolutions
+  const displaySolutions = allSolutions;
 
   // Scroll to top when page loads
   useEffect(() => {
-    window.scrollTo(0, 0)
-  }, [])
+    window.scrollTo(0, 0);
+  }, []);
 
   return (
     <>
@@ -373,7 +381,9 @@ export default function SolutionsPage() {
           >
             <motion.h1
               initial={{ opacity: 0, y: -20 }}
-              animate={isHeroInView ? { opacity: 1, y: 0 } : { opacity: 0, y: -20 }}
+              animate={
+                isHeroInView ? { opacity: 1, y: 0 } : { opacity: 0, y: -20 }
+              }
               transition={{ duration: 0.6, delay: 0.2 }}
               className="mb-6 text-4xl font-bold tracking-tight text-gray-900 sm:text-5xl md:text-6xl"
             >
@@ -384,19 +394,28 @@ export default function SolutionsPage() {
             </motion.h1>
             <motion.p
               initial={{ opacity: 0, y: 20 }}
-              animate={isHeroInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+              animate={
+                isHeroInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }
+              }
               transition={{ duration: 0.6, delay: 0.3 }}
               className="mb-8 text-xl text-gray-600"
             >
-              Specialized technology solutions designed for your industry-specific needs to drive efficiency, growth,
-              and competitive advantage.
+              Specialized technology solutions designed for your
+              industry-specific needs to drive efficiency, growth, and
+              competitive advantage.
             </motion.p>
             <motion.div
               initial={{ opacity: 0, y: 20 }}
-              animate={isHeroInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+              animate={
+                isHeroInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }
+              }
               transition={{ duration: 0.6, delay: 0.4 }}
             >
-              <a href="https://api.whatsapp.com/send?phone=916238687692" target="_blank" rel="noopener noreferrer">
+              <a
+                href="https://api.whatsapp.com/send?phone=916238687692"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 <Button size="lg" className="bg-primary hover:bg-primary/90">
                   Request a Consultation <ArrowRight className="ml-2 h-4 w-4" />
                 </Button>
@@ -410,10 +429,12 @@ export default function SolutionsPage() {
       <section className="bg-gray-50 py-16 md:py-24">
         <div className="container mx-auto px-4">
           <div className="mb-16 text-center">
-            <h2 className="mb-4 text-3xl font-bold text-gray-900">Our Business Solutions</h2>
+            <h2 className="mb-4 text-3xl font-bold text-gray-900">
+              Our Business Solutions
+            </h2>
             <p className="mx-auto max-w-2xl text-lg text-gray-600">
-              Discover our comprehensive range of specialized software solutions designed to address the unique
-              challenges of your industry.
+              Discover our comprehensive range of specialized software solutions
+              designed to address the unique challenges of your industry.
             </p>
           </div>
 
@@ -428,25 +449,30 @@ export default function SolutionsPage() {
       {/* CTA Section */}
       <section className="bg-gradient-to-r from-primary to-primary/80 py-16 text-white">
         <div className="container mx-auto px-4 text-center">
-          <h2 className="mb-6 text-3xl font-bold">Ready to Transform Your Business?</h2>
+          <h2 className="mb-6 text-3xl font-bold">
+            Ready to Transform Your Business?
+          </h2>
           <p className="mx-auto mb-8 max-w-2xl text-lg text-white/90">
-            Contact our team today to discuss how our specialized solutions can address your specific business
-            challenges and help you achieve your goals.
+            Contact our team today to discuss how our specialized solutions can
+            address your specific business challenges and help you achieve your
+            goals.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
-            <a href="https://api.whatsapp.com/send?phone=916238687692" target="_blank" rel="noopener noreferrer">
-              <Button size="lg" className="bg-white text-primary hover:bg-white/90">
+            <a
+              href="https://api.whatsapp.com/send?phone=916238687692"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Button
+                size="lg"
+                className="bg-white text-primary hover:bg-white/90"
+              >
                 Contact Us
               </Button>
             </a>
-            <Link href="/">
-              <Button size="lg" variant="outline" className="border-white text-white hover:bg-white/10">
-                <ArrowLeft className="mr-2 h-4 w-4" /> Back to Home
-              </Button>
-            </Link>
           </div>
         </div>
       </section>
     </>
-  )
+  );
 }

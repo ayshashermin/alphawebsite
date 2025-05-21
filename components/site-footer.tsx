@@ -45,22 +45,17 @@ export function SiteFooter() {
               </li>
               <li>
                 <Link href="#" className="hover:text-primary transition-colors">
-                  Database Management
-                </Link>
-              </li>
-              <li>
-                <Link href="#" className="hover:text-primary transition-colors">
-                  Cloud Solutions
-                </Link>
-              </li>
-              <li>
-                <Link href="#" className="hover:text-primary transition-colors">
                   Custom Software
                 </Link>
               </li>
               <li>
                 <Link href="#" className="hover:text-primary transition-colors">
-                  IT Consulting
+                  Mobile App Development
+                </Link>
+              </li>
+              <li>
+                <Link href="#" className="hover:text-primary transition-colors">
+                  Digital Marketing
                 </Link>
               </li>
             </ul>

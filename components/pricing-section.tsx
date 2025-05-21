@@ -247,7 +247,6 @@ export function PricingSection() {
         {/* Additional Info */}
         <AnimateIn direction="up" delay={0.5} className="mt-8 text-center">
           <p className="text-gray-600">
-            All plans include a 14-day free trial. No credit card required.
             <br />
             Need a custom solution?{" "}
             <a

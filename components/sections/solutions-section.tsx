@@ -181,7 +181,7 @@ export function SolutionsSection() {
         "Streamlined recruitment and onboarding",
         "Improved compliance with labor regulations",
       ],
-      image: "/team-member-1.png",
+      image: "/hrms.jpeg",
     },
   ];
 
