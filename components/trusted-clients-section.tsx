@@ -8,15 +8,15 @@ import { ArrowRight } from "lucide-react";
 // Client logos - all 22 logos
 const clientLogos = [
   {
-    src: "/client-logo-kiora.png",
+    src: "/kiora.png",
     alt: "Kiora Gold & Diamonds",
   },
   {
-    src: "/client-logo-gold-palace.png",
+    src: "/gold_palace.png",
     alt: "Gold Palace Jewellery",
   },
   {
-    src: "/client-logo-noor-al-alif.png",
+    src: "/nooral.png",
     alt: "Noor Al Alif",
   },
   {
@@ -24,23 +24,23 @@ const clientLogos = [
     alt: "Al Fazaah Gold & Diamonds",
   },
   {
-    src: "/client-logo-navratna.png",
+    src: "/navaratna.png",
     alt: "Navratna Jewellery",
   },
   {
-    src: "/client-logo-mypromise.png",
+    src: "/my_promise.png",
     alt: "MyPromise Gold & Diamonds",
   },
   {
-    src: "/client-logo-blue-pearl.png",
+    src: "/blue_pearl.png",
     alt: "Blue Pearl",
   },
   {
-    src: "/client-logo-vishwas.png",
+    src: "/vishwas.png",
     alt: "Vishwas Jewellery",
   },
   {
-    src: "/client-logo-hr-gold.png",
+    src: "/hr_gold.png",
     alt: "HR Gold & Silver",
   },
   {
@@ -48,51 +48,51 @@ const clientLogos = [
     alt: "Zara Gold & Diamonds",
   },
   {
-    src: "/client-logo-bright-gold.png",
+    src: "/bright_gold.png",
     alt: "Bright Gold",
   },
   {
-    src: "/client-logo-koduvally.png",
+    src: "/kj_jewellery.png",
     alt: "Koduvally Jewellery",
   },
   {
-    src: "/client-logo-kalima.png",
+    src: "/kalima.png",
     alt: "Kalima Gold & Diamonds",
   },
   {
-    src: "/client-logo-mygold.png",
+    src: "/my_gold.png",
     alt: "MyGold Gold & Diamonds",
   },
   {
-    src: "/client-logo-m-jewels.png",
+    src: "m_jewelery.jpeg",
     alt: "M Jewellery",
   },
   {
-    src: "/client-logo-emirates-gold.png",
+    src: "/emirates.png",
     alt: "New Emirates Gold",
   },
   {
-    src: "/client-logo-aamees.png",
+    src: "/aamees.png",
     alt: "Aamees Gold & Silver",
   },
   {
-    src: "/client-logo-venus.png",
+    src: "/venus.png",
     alt: "Venus Gold & Silver",
   },
   {
-    src: "/client-logo-kunhatta.png",
+    src: "/kunhatta.jpeg",
     alt: "Kunhatta Jewellery",
   },
   {
-    src: "/client-logo-zara-boutique.png",
+    src: "/zara.png",
     alt: "Zara Gold Boutique Jewellery",
   },
   {
-    src: "/client-logo-swis.png",
+    src: "/swis.png",
     alt: "Swis Jewels",
   },
   {
-    src: "/client-logo-amora.png",
+    src: "/amora.png",
     alt: "Amora Jewels",
   },
 ];
@@ -191,7 +191,7 @@ export function TrustedClientsSection({
             {/* First row logos */}
             {firstRowLogos.map((logo, index) => (
               <div key={`row1-${index}`} className="logo-slide">
-                <div className="flex h-20 w-20 items-center justify-center overflow-hidden rounded-full bg-white p-2 shadow-md transition-transform duration-300 hover:scale-110 sm:h-24 sm:w-24">
+                <div className="flex h-20 w-20 items-center justify-center overflow-hidden rounded-full shadow-md transition-transform duration-300 hover:scale-110 sm:h-24 sm:w-24">
                   <img
                     src={logo.src || "/placeholder.svg"}
                     alt={logo.alt}
@@ -204,7 +204,7 @@ export function TrustedClientsSection({
             {/* Duplicate set for seamless looping */}
             {firstRowLogos.map((logo, index) => (
               <div key={`row1-dup-${index}`} className="logo-slide">
-                <div className="flex h-20 w-20 items-center justify-center overflow-hidden rounded-full bg-white p-2 shadow-md transition-transform duration-300 hover:scale-110 sm:h-24 sm:w-24">
+                <div className="flex h-20 w-20 items-center justify-center overflow-hidden rounded-full shadow-md transition-transform duration-300 hover:scale-110 sm:h-24 sm:w-24">
                   <img
                     src={logo.src || "/placeholder.svg"}
                     alt={logo.alt}
@@ -222,7 +222,7 @@ export function TrustedClientsSection({
             {/* Second row logos (different from first row) */}
             {secondRowLogos.map((logo, index) => (
               <div key={`row2-${index}`} className="logo-slide">
-                <div className="flex h-20 w-20 items-center justify-center overflow-hidden rounded-full bg-white p-2 shadow-md transition-transform duration-300 hover:scale-110 sm:h-24 sm:w-24">
+                <div className="flex h-20 w-20 items-center justify-center overflow-hidden rounded-full shadow-md transition-transform duration-300 hover:scale-110 sm:h-24 sm:w-24">
                   <img
                     src={logo.src || "/placeholder.svg"}
                     alt={logo.alt}
@@ -235,7 +235,7 @@ export function TrustedClientsSection({
             {/* Duplicate set for seamless looping */}
             {secondRowLogos.map((logo, index) => (
               <div key={`row2-dup-${index}`} className="logo-slide">
-                <div className="flex h-20 w-20 items-center justify-center overflow-hidden rounded-full bg-white p-2 shadow-md transition-transform duration-300 hover:scale-110 sm:h-24 sm:w-24">
+                <div className="flex h-20 w-20 items-center justify-center overflow-hidden rounded-full shadow-md transition-transform duration-300 hover:scale-110 sm:h-24 sm:w-24">
                   <img
                     src={logo.src || "/placeholder.svg"}
                     alt={logo.alt}

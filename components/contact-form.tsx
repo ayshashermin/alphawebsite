@@ -158,7 +158,7 @@ export function ContactForm() {
                 </div>
                 <div>
                   <h3 className="text-lg font-semibold text-white">Email Us</h3>
-                  <p className="text-white">sntechbusiness2024@gmail.com</p>
+                  <p className="text-white">info@sntechbusiness.com</p>
                 </div>
               </motion.div>
 
@@ -195,9 +195,8 @@ export function ContactForm() {
               </div>
               <h3 className="text-2xl font-bold text-gray-900">Thank You!</h3>
               <p className="text-gray-600 max-w-md">
-                Your message has been sent successfully to
-                sntechbusinesssolutions@gmail.com. One of our team members will
-                get back to you shortly.
+                Your message has been received successfully. One of our team
+                members will get back to you shortly.
               </p>
             </motion.div>
           ) : (
@@ -357,8 +356,7 @@ export function ContactForm() {
                 <div className="mt-4 rounded-md bg-red-50 p-4 text-sm text-red-600">
                   <p>{error}</p>
                   <p className="mt-2">
-                    Please try again or contact us directly at
-                    sntechbusinesssolutions@gmail.com
+                    Please try again or contact us directly via WhatsApp
                   </p>
                 </div>
               )}

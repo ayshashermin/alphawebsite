@@ -3,6 +3,7 @@
 import { useRef, useEffect, useState } from "react";
 import { motion, useInView } from "framer-motion";
 import { CheckCircle } from "lucide-react";
+import { AnimatedTypography } from "@/components/animated-typography";
 
 // Optimized location data - updated with Malaysia and Oman as upcoming
 const locations = [
@@ -47,19 +48,28 @@ export function GlobeVisualization() {
   const sectionRef = useRef<HTMLDivElement>(null);
   const isInView = useInView(sectionRef, { once: true, amount: 0.2 });
 
+  // Separate refs for different states
   const isDragging = useRef(false);
   const lastMouseX = useRef(0);
-  const manualRotation = useRef(0);
-  const hoverTimeout = useRef<NodeJS.Timeout | null>(null);
+
+  // Calculate the center longitude of all locations to start from the right position
+  const calculateCenterLongitude = () => {
+    const longitudes = locations.map((loc) => loc.lng);
+    const avgLng =
+      longitudes.reduce((sum, lng) => sum + lng, 0) / longitudes.length;
+    // Convert to radians and adjust for proper positioning
+    return -((avgLng * Math.PI) / 180) + Math.PI / 2;
+  };
+
+  const rotation = useRef(calculateCenterLongitude()); // Start showing your locations centered
   const autoRotate = useRef(true);
-  const mouseIsDown = useRef(false);
+  const isHoveringMarker = useRef(false);
+  const currentHoveredLocation = useRef<string | null>(null);
 
   useEffect(() => {
-    // Reduced loading time
     const timer = setTimeout(() => {
       setIsLoading(false);
     }, 500);
-
     return () => clearTimeout(timer);
   }, []);
 
@@ -74,7 +84,6 @@ export function GlobeVisualization() {
     const setCanvasDimensions = () => {
       const container = canvas.parentElement;
       if (!container) return;
-
       canvas.width = container.clientWidth;
       canvas.height = container.clientHeight;
     };
@@ -87,8 +96,6 @@ export function GlobeVisualization() {
     const centerX = canvas.width / 2;
     const centerY = canvas.height / 2;
 
-    // Animation variables
-    let rotation = 0;
     let animationFrameId: number;
 
     // Convert lat/lng to 3D coordinates on a sphere
@@ -96,11 +103,11 @@ export function GlobeVisualization() {
       const phi = (90 - lat) * (Math.PI / 180);
       const theta = (lng + 180) * (Math.PI / 180);
 
-      const x = -radius * Math.sin(phi) * Math.cos(theta + rotation);
+      // Adjust the initial positioning to show main locations
+      const x = -radius * Math.sin(phi) * Math.cos(theta + rotation.current);
       const y = radius * Math.cos(phi);
-      const z = radius * Math.sin(phi) * Math.sin(theta + rotation);
+      const z = radius * Math.sin(phi) * Math.sin(theta + rotation.current);
 
-      // Basic perspective projection
       const scale = 1000 / (1000 - z);
       const projectedX = centerX + x * scale;
       const projectedY = centerY + y * scale;
@@ -108,11 +115,37 @@ export function GlobeVisualization() {
       return { x: projectedX, y: projectedY, z };
     };
 
-    // Draw the globe - optimized rendering
+    // Check if mouse is over any marker
+    const getHoveredLocation = (mouseX: number, mouseY: number) => {
+      let hoveredLoc = null;
+      let hoveredPoint = { x: 0, y: 0 };
+      let minDistance = 30; // Detection radius
+
+      locations.forEach((location) => {
+        const point = latLngTo3d(
+          location.lat,
+          location.lng,
+          globeRadius * 1.02
+        );
+        if (point.z < 0) return; // Skip markers on back side
+
+        const distance = Math.sqrt(
+          Math.pow(mouseX - point.x, 2) + Math.pow(mouseY - point.y, 2)
+        );
+        if (distance < minDistance) {
+          hoveredLoc = location.name;
+          hoveredPoint = { x: point.x, y: point.y };
+          minDistance = distance;
+        }
+      });
+
+      return { location: hoveredLoc, point: hoveredPoint };
+    };
+
+    // Draw the globe
     const drawGlobe = () => {
       if (!ctx) return;
 
-      // Clear canvas
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
       // Draw globe background
@@ -131,10 +164,9 @@ export function GlobeVisualization() {
       ctx.fillStyle = gradient;
       ctx.fill();
 
-      // Draw grid lines (longitude) - reduced number of lines
+      // Draw grid lines (longitude)
       for (let i = 0; i < 12; i++) {
         const lng = i * 30 - 180;
-
         ctx.beginPath();
         for (let lat = -80; lat <= 80; lat += 10) {
           const point = latLngTo3d(lat, lng, globeRadius);
@@ -149,10 +181,9 @@ export function GlobeVisualization() {
         ctx.stroke();
       }
 
-      // Draw grid lines (latitude) - reduced number of lines
+      // Draw grid lines (latitude)
       for (let i = 0; i < 9; i++) {
         const lat = i * 20 - 80;
-
         ctx.beginPath();
         for (let lng = -180; lng <= 180; lng += 10) {
           const point = latLngTo3d(lat, lng, globeRadius);
@@ -167,11 +198,9 @@ export function GlobeVisualization() {
         ctx.stroke();
       }
 
-      // Draw continents (simplified)
-      ctx.beginPath();
+      // Draw continents
       for (let lat = -80; lat <= 80; lat += 4) {
         for (let lng = -180; lng <= 180; lng += 4) {
-          // Simple noise function to create continent-like shapes
           const noise =
             Math.sin(lat * 0.1) * Math.cos(lng * 0.1) +
             Math.sin(lat * 0.05) * Math.cos(lng * 0.05) +
@@ -179,7 +208,7 @@ export function GlobeVisualization() {
 
           if (noise > 0.5) {
             const point = latLngTo3d(lat, lng, globeRadius);
-            if (point.z < 0) continue; // Don't draw on the back side
+            if (point.z < 0) continue;
 
             ctx.fillStyle = "rgba(150, 150, 200, 0.4)";
             ctx.fillRect(point.x, point.y, 2, 2);
@@ -194,11 +223,8 @@ export function GlobeVisualization() {
           location.lng,
           globeRadius * 1.02
         );
-
-        // Only draw markers on the visible side of the globe
         if (point.z < 0) return;
 
-        // Use different colors for current vs upcoming locations
         const markerColor =
           location.status === "upcoming"
             ? "rgba(255, 165, 0, 0.8)"
@@ -227,51 +253,42 @@ export function GlobeVisualization() {
         ctx.fill();
       });
 
-      // Rotate the globe only if not being dragged and auto-rotate is enabled
-      if (!isDragging.current && autoRotate.current) {
-        rotation = (rotation + 0.002) % (Math.PI * 2);
-      } else {
-        rotation = (rotation + manualRotation.current) % (Math.PI * 2);
-        manualRotation.current = 0; // Reset manual rotation after applying
+      // Only rotate if not dragging and not hovering over marker
+      if (
+        !isDragging.current &&
+        !isHoveringMarker.current &&
+        autoRotate.current
+      ) {
+        rotation.current = (rotation.current + 0.002) % (Math.PI * 2);
       }
 
-      // Request next frame
       animationFrameId = requestAnimationFrame(drawGlobe);
     };
 
-    // Handle mouse down for dragging
+    // Mouse event handlers
     const handleMouseDown = (e: MouseEvent) => {
-      mouseIsDown.current = true;
-      lastMouseX.current = e.clientX;
+      const rect = canvas.getBoundingClientRect();
+      const mouseX = e.clientX - rect.left;
+      const mouseY = e.clientY - rect.top;
 
-      // Only start dragging if not hovering over a location
-      if (!hoveredLocation) {
+      const { location } = getHoveredLocation(mouseX, mouseY);
+
+      // Only start dragging if not over a marker
+      if (!location) {
         isDragging.current = true;
+        lastMouseX.current = e.clientX;
         autoRotate.current = false;
       }
     };
 
     const handleMouseUp = () => {
-      mouseIsDown.current = false;
       isDragging.current = false;
-
-      // Resume auto-rotation after a short delay
+      // Resume auto-rotation after a delay
       setTimeout(() => {
-        if (!isDragging.current) {
+        if (!isHoveringMarker.current) {
           autoRotate.current = true;
         }
-      }, 1500);
-    };
-
-    const handleMouseOut = () => {
-      mouseIsDown.current = false;
-      isDragging.current = false;
-      setHoveredLocation(null);
-
-      // Resume auto-rotation
-      setTimeout(() => {
-        autoRotate.current = true;
-      }, 500);
+      }, 1000);
     };
 
     const handleMouseMove = (e: MouseEvent) => {
@@ -279,59 +296,49 @@ export function GlobeVisualization() {
       const mouseX = e.clientX - rect.left;
       const mouseY = e.clientY - rect.top;
 
-      // Handle dragging - only if mouse is down and not hovering over a location
-      if (mouseIsDown.current && !hoveredLocation) {
-        const deltaX = e.clientX - lastMouseX.current;
-        manualRotation.current = deltaX * 0.005;
-        lastMouseX.current = e.clientX;
-        return;
-      }
+      const { location, point } = getHoveredLocation(mouseX, mouseY);
 
-      // Add a small delay to prevent flickering
-      if (hoverTimeout.current) {
-        clearTimeout(hoverTimeout.current);
-      }
+      // Update hover state
+      if (location !== currentHoveredLocation.current) {
+        currentHoveredLocation.current = location;
+        isHoveringMarker.current = !!location;
 
-      hoverTimeout.current = setTimeout(() => {
-        // Check if mouse is over any location marker with a larger detection radius
-        let hoveredLoc = null;
-        let closestDistance = 20; // Increased hover detection radius
-        let hoveredPoint = { x: 0, y: 0 };
-
-        locations.forEach((location) => {
-          const point = latLngTo3d(
-            location.lat,
-            location.lng,
-            globeRadius * 1.02
-          );
-
-          // Only check markers on the visible side of the globe
-          if (point.z < 0) return;
-
-          const distance = Math.sqrt(
-            Math.pow(mouseX - point.x, 2) + Math.pow(mouseY - point.y, 2)
-          );
-          if (distance < closestDistance) {
-            hoveredLoc = location.name;
-            closestDistance = distance;
-            hoveredPoint = { x: point.x, y: point.y };
-          }
-        });
-
-        if (hoveredLoc !== hoveredLocation) {
-          setHoveredLocation(hoveredLoc);
-          if (hoveredLoc) {
-            // Only update tooltip position when the hovered location changes
-            setTooltipPosition(hoveredPoint);
-          }
+        // Update React state
+        setHoveredLocation(location);
+        if (location) {
+          setTooltipPosition(point);
+          autoRotate.current = false; // Stop rotation when hovering
+        } else {
+          // Resume rotation when not hovering
+          setTimeout(() => {
+            if (!isHoveringMarker.current && !isDragging.current) {
+              autoRotate.current = true;
+            }
+          }, 500);
         }
-      }, 50); // 50ms debounce
+      }
+
+      // Handle dragging only if not hovering over marker
+      if (isDragging.current && !isHoveringMarker.current) {
+        const deltaX = e.clientX - lastMouseX.current;
+        rotation.current += deltaX * 0.005;
+        lastMouseX.current = e.clientX;
+      }
     };
 
+    const handleMouseLeave = () => {
+      isDragging.current = false;
+      isHoveringMarker.current = false;
+      currentHoveredLocation.current = null;
+      setHoveredLocation(null);
+      autoRotate.current = true;
+    };
+
+    // Add event listeners
     canvas.addEventListener("mousedown", handleMouseDown);
     canvas.addEventListener("mouseup", handleMouseUp);
-    canvas.addEventListener("mouseout", handleMouseOut);
     canvas.addEventListener("mousemove", handleMouseMove);
+    canvas.addEventListener("mouseleave", handleMouseLeave);
 
     // Start animation
     drawGlobe();
@@ -341,14 +348,11 @@ export function GlobeVisualization() {
       window.removeEventListener("resize", setCanvasDimensions);
       canvas.removeEventListener("mousedown", handleMouseDown);
       canvas.removeEventListener("mouseup", handleMouseUp);
-      canvas.removeEventListener("mouseout", handleMouseOut);
       canvas.removeEventListener("mousemove", handleMouseMove);
+      canvas.removeEventListener("mouseleave", handleMouseLeave);
       cancelAnimationFrame(animationFrameId);
-      if (hoverTimeout.current) {
-        clearTimeout(hoverTimeout.current);
-      }
     };
-  }, [isLoading, hoveredLocation]);
+  }, [isLoading]);
 
   // Find the hovered location data
   const hoveredLocationData = locations.find(
@@ -400,9 +404,10 @@ export function GlobeVisualization() {
     <div ref={sectionRef} className="relative w-full overflow-hidden py-16">
       {/* Large Typography Background */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden z-0">
-        <div className="absolute -left-20 top-0 text-[15rem] font-extrabold uppercase leading-none tracking-tighter text-gray-200 opacity-30 sm:text-[20rem]">
-          GLOBAL
-        </div>
+        <AnimatedTypography
+          text="GLOBAL"
+          className="absolute -left-20 top-0 text-[15rem] font-extrabold uppercase leading-none tracking-tighter text-gray-200 opacity-30 sm:text-[20rem]"
+        />
       </div>
       <div className="container relative z-10 mx-auto px-4">
         <div className="grid items-center gap-12 md:grid-cols-2">
@@ -469,13 +474,13 @@ export function GlobeVisualization() {
                   ref={canvasRef}
                   className="h-full w-full cursor-grab active:cursor-grabbing"
                 />
-                {/* Tooltip for location details - positioned absolutely */}
+                {/* Tooltip for location details */}
                 {hoveredLocation && hoveredLocationData && (
                   <div
                     className="absolute z-20 rounded-lg bg-white px-4 py-2 shadow-lg transition-opacity duration-200 pointer-events-none"
                     style={{
                       left: `${tooltipPosition.x}px`,
-                      top: `${tooltipPosition.y - 40}px`,
+                      top: `${tooltipPosition.y - 50}px`,
                       transform: "translateX(-50%)",
                     }}
                   >

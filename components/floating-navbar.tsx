@@ -5,10 +5,13 @@ import Link from "next/link";
 import { Menu, X, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { usePathname, useRouter } from "next/navigation";
 
 export function FloatingNavbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const router = useRouter();
+  const pathname = usePathname();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -20,6 +23,22 @@ export function FloatingNavbar() {
   }, []);
 
   const toggleMenu = () => setIsOpen(!isOpen);
+
+  const handleNavClick = (href: string) => (e: React.MouseEvent) => {
+    if (href.startsWith("#")) {
+      e.preventDefault();
+      if (pathname !== "/") {
+        router.push(`/${href}`);
+      } else {
+        const el = document.querySelector(href);
+        if (el) {
+          el.scrollIntoView({ behavior: "smooth" });
+        }
+        window.history.replaceState(null, "", href);
+      }
+      setIsOpen(false);
+    }
+  };
 
   const navItems = [
     { name: "Home", href: "/" },
@@ -56,6 +75,7 @@ export function FloatingNavbar() {
                 <li key={item.name}>
                   <Link
                     href={item.href}
+                    onClick={handleNavClick(item.href)}
                     className={cn(
                       "text-sm font-medium transition-colors hover:text-primary",
                       scrolled ? "text-gray-700" : "text-white"
@@ -109,7 +129,7 @@ export function FloatingNavbar() {
                   <Link
                     href={item.href}
                     className="block text-xl font-medium text-white hover:text-primary/70"
-                    onClick={() => setIsOpen(false)}
+                    onClick={handleNavClick(item.href)}
                   >
                     {item.name}
                   </Link>

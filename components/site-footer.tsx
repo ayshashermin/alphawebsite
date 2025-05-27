@@ -11,7 +11,7 @@ export function SiteFooter() {
           <div>
             <div className="mb-4">
               <img
-                src="/sn-tech-logo.png"
+                src="/sn-tech-logo-white.png"
                 alt="SN Tech Business Solutions"
                 className="h-16"
               />
