@@ -188,16 +188,7 @@ export function PricingSection() {
                 </div>
 
                 <div className="mb-6">
-                  <div className="flex items-end">
-                    <span className="text-xl font-medium text-gray-900">
-                      {plan.currency}
-                    </span>
-                    <span className="text-4xl font-bold text-gray-900">
-                      {pricingType === "amc"
-                        ? Math.round(plan.price * 1.15).toLocaleString("en-US")
-                        : plan.price.toLocaleString("en-US")}
-                    </span>
-                  </div>
+                  <div className="flex items-end"></div>
                   {pricingType === "amc" && (
                     <p className="mt-1 text-sm text-green-600">
                       Includes 15% Annual Maintenance Contract

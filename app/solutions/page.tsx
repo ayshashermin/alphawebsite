@@ -121,7 +121,7 @@ const allSolutions: Solution[] = [
       "Multi-location inventory tracking",
       "Wholesale customer relationship management",
     ],
-    image: "/client-logo-gold-palace.png",
+    image: "/jewellery-wholesale.jpeg",
   },
   {
     id: "jewellery-factory",
@@ -146,7 +146,7 @@ const allSolutions: Solution[] = [
       "Worker productivity tracking",
       "Cost calculation and estimation tools",
     ],
-    image: "/client-logo-noor-al-alif.png",
+    image: "/jewellery-factory.jpeg",
   },
   {
     id: "hrms",
@@ -196,7 +196,7 @@ const allSolutions: Solution[] = [
       "Performance analytics and reporting",
       "Mobile CRM for field sales teams",
     ],
-    image: "/solution-crm.png",
+    image: "/crm.jpeg",
   },
   {
     id: "inventory",
@@ -221,7 +221,7 @@ const allSolutions: Solution[] = [
       "Inventory valuation reporting",
       "Supplier and purchase order management",
     ],
-    image: "/solution-erp.png",
+    image: "/inventory.jpeg",
   },
   {
     id: "mobile-application",
@@ -246,7 +246,7 @@ const allSolutions: Solution[] = [
       "Push notification capabilities",
       "Offline functionality options",
     ],
-    image: "/mobile-app-illustration.png",
+    image: "/mobile-app.jpeg",
   },
   {
     id: "lab",
@@ -271,7 +271,7 @@ const allSolutions: Solution[] = [
       "Regulatory compliance documentation",
       "Integrated reporting and analytics",
     ],
-    image: "/server.png",
+    image: "/lab.jpeg",
   },
   {
     id: "clinic",

@@ -61,13 +61,8 @@ export function AboutSection() {
     },
     {
       icon: <Users className="h-8 w-8" />,
-      value: "200+",
+      value: "100+",
       label: "Satisfied Clients",
-    },
-    {
-      icon: <Award className="h-8 w-8" />,
-      value: "50+",
-      label: "Industry Awards",
     },
   ];
 

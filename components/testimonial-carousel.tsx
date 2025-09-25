@@ -1,26 +1,26 @@
-"use client"
+"use client";
 
-import { useState, useEffect } from "react"
-import { motion } from "framer-motion"
-import { ChevronLeft, ChevronRight, Quote } from "lucide-react"
-import { useTheme } from "next-themes"
+import { useState, useEffect } from "react";
+import { motion } from "framer-motion";
+import { ChevronLeft, ChevronRight, Quote } from "lucide-react";
+import { useTheme } from "next-themes";
 
 interface Testimonial {
-  id: number
-  name: string
-  position: string
-  company: string
-  image: string
-  content: string
+  id: number;
+  name: string;
+  position: string;
+  company: string;
+  image: string;
+  content: string;
 }
 
 const testimonials: Testimonial[] = [
   {
     id: 1,
-    name: "Sarah Johnson",
-    position: "CTO",
-    company: "TechGrowth Inc.",
-    image: "/professional-woman-portrait.png",
+    name: "Kalesh Marar",
+    position: "Managing Director",
+    company: "Amora Jewels.",
+    image: "/professional-man-portrait.png",
     content:
       "SN Tech Business transformed our digital infrastructure completely. Their team's expertise in cloud solutions saved us 40% in operational costs while improving our system reliability.",
   },
@@ -47,51 +47,53 @@ const testimonials: Testimonial[] = [
     name: "David Wilson",
     position: "Operations Manager",
     company: "Logistics Pro",
-    image: "/team-member-4.png",
+    image: "/team-member-3.png",
     content:
       "The mobile app developed by SN Tech Business has revolutionized how we manage our supply chain. Their team was responsive, professional, and delivered exactly what we needed.",
   },
-]
+];
 
 export function TestimonialCarousel() {
-  const [currentIndex, setCurrentIndex] = useState(0)
-  const [isAnimating, setIsAnimating] = useState(false)
-  const { theme } = useTheme()
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [isAnimating, setIsAnimating] = useState(false);
+  const { theme } = useTheme();
 
   const goToNext = () => {
-    if (isAnimating) return
-    setIsAnimating(true)
-    setCurrentIndex((prevIndex) => (prevIndex + 1) % testimonials.length)
-  }
+    if (isAnimating) return;
+    setIsAnimating(true);
+    setCurrentIndex((prevIndex) => (prevIndex + 1) % testimonials.length);
+  };
 
   const goToPrevious = () => {
-    if (isAnimating) return
-    setIsAnimating(true)
-    setCurrentIndex((prevIndex) => (prevIndex - 1 + testimonials.length) % testimonials.length)
-  }
+    if (isAnimating) return;
+    setIsAnimating(true);
+    setCurrentIndex(
+      (prevIndex) => (prevIndex - 1 + testimonials.length) % testimonials.length
+    );
+  };
 
   const goToTestimonial = (index: number) => {
-    if (isAnimating || index === currentIndex) return
-    setIsAnimating(true)
-    setCurrentIndex(index)
-  }
+    if (isAnimating || index === currentIndex) return;
+    setIsAnimating(true);
+    setCurrentIndex(index);
+  };
 
   useEffect(() => {
     const timer = setTimeout(() => {
-      setIsAnimating(false)
-    }, 500)
+      setIsAnimating(false);
+    }, 500);
 
-    return () => clearTimeout(timer)
-  }, [currentIndex])
+    return () => clearTimeout(timer);
+  }, [currentIndex]);
 
   // Auto-advance testimonials
   useEffect(() => {
     const interval = setInterval(() => {
-      goToNext()
-    }, 8000)
+      goToNext();
+    }, 8000);
 
-    return () => clearInterval(interval)
-  }, [currentIndex, isAnimating])
+    return () => clearInterval(interval);
+  }, [currentIndex, isAnimating]);
 
   return (
     <section className="overflow-hidden bg-gray-50 py-16 dark:bg-gray-900">
@@ -107,7 +109,8 @@ export function TestimonialCarousel() {
             What Our Clients Say
           </h2>
           <p className="mx-auto max-w-2xl text-lg text-gray-600 dark:text-gray-300">
-            Don't just take our word for it. Here's what our clients have to say about our services.
+            Don't just take our word for it. Here's what our clients have to say
+            about our services.
           </p>
         </motion.div>
 
@@ -138,7 +141,9 @@ export function TestimonialCarousel() {
                 <div className="mt-auto flex items-center">
                   <div className="relative h-16 w-16 overflow-hidden rounded-full border-2 border-primary/20 dark:border-primary/70">
                     <img
-                      src={testimonials[currentIndex].image || "/placeholder.svg"}
+                      src={
+                        testimonials[currentIndex].image || "/placeholder.svg"
+                      }
                       alt={testimonials[currentIndex].name}
                       className="h-full w-full object-cover"
                     />
@@ -148,7 +153,8 @@ export function TestimonialCarousel() {
                       {testimonials[currentIndex].name}
                     </h4>
                     <p className="text-gray-600 dark:text-gray-400">
-                      {testimonials[currentIndex].position}, {testimonials[currentIndex].company}
+                      {testimonials[currentIndex].position},{" "}
+                      {testimonials[currentIndex].company}
                     </p>
                   </div>
                 </div>
@@ -194,5 +200,5 @@ export function TestimonialCarousel() {
         </div>
       </div>
     </section>
-  )
+  );
 }

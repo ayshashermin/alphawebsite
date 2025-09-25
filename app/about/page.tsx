@@ -334,13 +334,8 @@ export default function AboutPage() {
               },
               {
                 icon: <Users className="h-10 w-10" />,
-                value: "500+",
+                value: "100+",
                 label: "Clients Worldwide",
-              },
-              {
-                icon: <Award className="h-10 w-10" />,
-                value: "50+",
-                label: "Industry Awards",
               },
             ].map((stat, index) => (
               <motion.div

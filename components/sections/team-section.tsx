@@ -53,7 +53,7 @@ function TeamMember({
           src={imgSrc || "/placeholder.svg"}
           alt={`${name} ${lastName}`}
           onError={handleError}
-          className="h-[350px] w-full object-cover grayscale transition-all duration-500 group-hover:grayscale-0"
+          className="h-[400px] w-full object-cover grayscale transition-all duration-500 group-hover:grayscale-0"
         />
       </div>
 
@@ -100,57 +100,113 @@ export function TeamSection() {
     {
       name: "Shanib",
       lastName: "A N",
-      role: "(Chairman & Managing Director), Head Office Wayanad",
-      image: "/team-member-1.png",
-      location: "Wayanad, Kerala",
+      role: "Chairman & Managing Director",
+      image: "/shanib.jpeg",
+      location: "India & International",
     },
     {
       name: "Mohamed",
       lastName: "Shebeer  E",
       role: "Associate Director",
-      image: "/team-member-2.png",
+      image: "/shabeer.jpeg",
       location: "UAE",
     },
     {
       name: "Midhun",
       lastName: "K",
       role: "Executive Director",
-      image: "/team-member-3.png",
+      image: "/mithun.jpeg",
+      location: "Calicut, Kerala",
+    },
+    {
+      name: "Afsal",
+      lastName: "K",
+      role: "Channel Partner",
+      image: "/afsl.jpeg",
+      location: "India & International",
+    },
+    {
+      name: "Kalesh",
+      lastName: "Marar",
+      role: "Channel Partner",
+      image: "/kalesh.jpeg",
+      location: "India & International",
+    },
+    {
+      name: "Muneer",
+      lastName: "K",
+      role: "Channel Partner",
+      image: "/muneer.jpeg",
+      location: "India & International",
+    },
+    {
+      name: "Mohammed",
+      lastName: "Shameel",
+      role: "Infra Head",
+      image: "/shameel.jpeg",
       location: "Calicut, Kerala",
     },
     {
       name: "Arjun",
       lastName: "B Nair",
       role: "Project Manager India & International",
-      image: "/team-member-4.png",
+      image: "/arjun.jpeg",
       location: "Calicut, Kerala",
+    },
+    {
+      name: "Nazar",
+      lastName: "A P",
+      role: "General Manager",
+      image: "/nazar.jpeg",
+      location: "Wayanad, Kerala",
     },
     {
       name: "Prasanth",
       lastName: "Bhaskar",
       role: "Project Support Engineer India & International",
-      image: "/professional-woman-glasses.png",
+      image: "/prashanth.jpeg",
       location: "Wayanad, Kerala",
     },
     {
       name: "Rahul",
-      lastName: "R",
+      lastName: "A",
       role: " Project Support Engineer India & International",
-      image: "/professional-bearded-man.png",
+      image: "/rahul.jpeg",
       location: "Wayanad, Kerala",
     },
     {
       name: "Shinad ",
       lastName: "P R",
       role: "Graphics Designer",
-      image: "/professional-businesswoman.png",
+      image: "/shinad.jpeg",
       location: "Wayanad, Kerala",
     },
     {
-      name: "Muneer",
-      lastName: "K",
-      role: "Graphics Designer",
-      image: "/professional-man-glasses.png",
+      name: "Anson",
+      lastName: "Teny",
+      role: "Graphic Designer & Video Editor",
+      image: "/anson.jpeg",
+      location: "Wayanad, Kerala",
+    },
+    {
+      name: "Amal",
+      lastName: "Benny",
+      role: "Project Lead",
+      image: "/amal.jpeg",
+      location: "Wayanad, Kerala",
+    },
+    {
+      name: "Aysha",
+      lastName: "Shermin",
+      role: "Software Engineer",
+      image: "/aysha.jpeg",
+      location: "Wayanad, Kerala",
+    },
+    {
+      name: "Fathima",
+      lastName: "Nermin",
+      role: "Software Engineer",
+      image: "/fathima.jpeg",
       location: "Wayanad, Kerala",
     },
   ];
