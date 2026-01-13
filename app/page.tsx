@@ -10,13 +10,14 @@ import { PricingSection } from "@/components/pricing-section";
 import { Mail, Phone, ArrowRight } from "lucide-react";
 import { AnimatedLoader } from "@/components/animated-loader";
 import { AnimatedTypography } from "@/components/animated-typography";
+import { GallerySection } from "@/components/sections/gallery-section";
 
 // Import the sections with typography backgrounds
 import { ServicesSection } from "@/components/sections/services-section";
 import { AboutSection } from "@/components/sections/about-section";
 import { SolutionsSection } from "@/components/sections/solutions-section";
 import { TeamSection } from "@/components/sections/team-section";
-import { TrustedClientsSection } from "@/components/trusted-clients-section";
+// import { TrustedClientsSection } from "@/components/trusted-clients-section";
 import { GlobeVisualization } from "@/components/globe-visualization";
 
 export default function Home() {
@@ -41,6 +42,9 @@ export default function Home() {
       {/* Team Section with Typography Background */}
       <TeamSection />
 
+      {/* Gallery Section */}
+      <GallerySection />
+
       {/* Global Presence Section */}
       <section className="bg-white py-16">
         <GlobeVisualization />
@@ -50,7 +54,7 @@ export default function Home() {
       <PricingSection />
 
       {/* Trusted Clients Section with Infinite Scroll - Moved below pricing */}
-      <TrustedClientsSection ctaButtonUrl="https://api.whatsapp.com/send?phone=916238687692" />
+      {/* <TrustedClientsSection ctaButtonUrl="https://api.whatsapp.com/send?phone=916238687692" /> */}
 
       {/* Testimonials */}
       <section className="bg-gray-50 py-16">

@@ -11,15 +11,6 @@ type HeroCarouselProps = {
 const slides = [
   {
     id: 1,
-    title: "Innovative IT Solutions",
-    subtitle: "Transforming businesses through technology",
-    description:
-      "Cutting-edge solutions that drive growth and efficiency for your business",
-    image: "/hero-slide-1.png",
-    ctaText: "Explore Services",
-  },
-  {
-    id: 2,
     title: "Custom Software Development",
     subtitle: "Tailored to your business needs",
     description:
@@ -28,7 +19,7 @@ const slides = [
     ctaText: "View Our Work",
   },
   {
-    id: 3,
+    id: 2,
     title: "Global IT Expertise",
     subtitle: "Serving clients worldwide",
     description:

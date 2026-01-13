@@ -95,6 +95,22 @@ const clientLogos = [
     src: "/amora.png",
     alt: "Amora Jewels",
   },
+  {
+    src: "/zobha.jpeg",
+    alt: "Zobha Jewellers",
+  },
+  {
+    src: "/Mira.jpeg",
+    alt: "Mira Gold",
+  },
+  {
+    src: "/rizan.jpeg",
+    alt: "Rizan Gold & Diamonds",
+  },
+  {
+    src: "/sitaare.jpeg",
+    alt: "Sitaare Gold & Diamonds",
+  },
 ];
 
 type TrustedClientsSectionProps = {

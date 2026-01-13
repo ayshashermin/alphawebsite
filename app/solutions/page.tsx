@@ -298,6 +298,31 @@ const allSolutions: Solution[] = [
     ],
     image: "/developer-activity.png",
   },
+  {
+    id: "invoiceMaker",
+    title: "Invoice & Expense Management System",
+    description:
+      "A smart solution to create invoices, track expenses, and monitor total income effortlessly.",
+    longDescription:
+      "Our Invoice & Expense Management System is designed for freelancers, small businesses, and agencies to easily handle their financial documentation. The system allows users to create professional invoices, add clients, track expenses, and analyze total income and spending patterns. With simple UI and automated calculations, it helps users understand cash flow better, avoid manual errors, and maintain financial clarity at all times.",
+    benefits: [
+      "Track monthly and total business income in real-time",
+      "Easily maintain expenses and avoid manual bookkeeping",
+      "Generate professional invoices with client details",
+      "Improves financial clarity and transparency",
+      "Helps users understand profit/loss instantly",
+      "Saves time and boosts financial productivity",
+    ],
+    features: [
+      "Invoice creation & management",
+      "Expense tracking & categorization",
+      "Income vs Expense analytics dashboard",
+      "Client management",
+      "Downloadable invoice formats",
+      "Graphical insights on financial flow",
+    ],
+    image: "/invoice.png",
+  },
 ];
 
 // Solution Card Component
