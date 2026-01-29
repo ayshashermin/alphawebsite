@@ -299,7 +299,7 @@ export function GallerySection({
                       playsInline
                       onError={() => handleVideoError(item.id)}
                     >
-                      <source src={item.src} type="video/mp4" />
+                      <source src={item.src} type="/videos/video-1.mp4" />
                       Your browser does not support the video tag.
                     </video>
                     <div className="absolute inset-0 flex items-center justify-center bg-black/10 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
