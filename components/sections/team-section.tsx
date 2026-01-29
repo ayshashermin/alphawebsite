@@ -100,136 +100,17 @@ export function TeamSection() {
     {
       name: "Shanib",
       lastName: "A N",
-      role: "Chairman & Managing Director",
+      role: "Managing Partner",
       image: "/shanib.jpeg",
       location: "India & International",
     },
-    {
-      name: "Mohamed",
-      lastName: "Shebeer  E",
-      role: "Associate Director",
-      image: "/shabeer.jpeg",
-      location: "UAE",
-    },
+
     {
       name: "Midhun",
       lastName: "K",
       role: "Executive Director",
       image: "/mithun.jpeg",
       location: "India & International",
-    },
-    {
-      name: "Afsal",
-      lastName: "K",
-      role: "Channel Partner",
-      image: "/afsl.jpeg",
-      location: "India & International",
-    },
-    {
-      name: "Kalesh",
-      lastName: "Marar",
-      role: "Channel Partner",
-      image: "/kalesh.jpeg",
-      location: "India & International",
-    },
-    {
-      name: "Muneer",
-      lastName: "K",
-      role: "Channel Partner",
-      image: "/muneer.jpeg",
-      location: "India & International",
-    },
-    {
-      name: "Mohammed",
-      lastName: "Shameel",
-      role: "Infra Head",
-      image: "/shameel.jpeg",
-      location: "India & International",
-    },
-    {
-      name: "Arjun",
-      lastName: "B Nair",
-      role: "Project Manager ",
-      image: "/arjun.jpeg",
-      location: "India & International",
-    },
-    {
-      name: "Nazar",
-      lastName: "A P",
-      role: "General Manager",
-      image: "/nazar.jpeg",
-      location: "Wayanad, Kerala",
-    },
-    {
-      name: "Rahul",
-      lastName: "A",
-      role: " Manager IT ",
-      image: "/rahul.jpeg",
-      location: "India & International",
-    },
-    {
-      name: "Jamshad",
-      lastName: "K M",
-      role: "HR & Administrator  ",
-      image: "/jamshad.png",
-      location: "India & International",
-    },
-    {
-      name: "Prasanth",
-      lastName: "Bhaskar",
-      role: "Assistant Manager IT",
-      image: "/prashanth.jpeg",
-      location: "India & International",
-    },
-
-    {
-      name: "Shinad ",
-      lastName: "P R",
-      role: "Software Support Engineer",
-      image: "/shinad.jpeg",
-      location: "India & International",
-    },
-    {
-      name: "Anson",
-      lastName: "Teny",
-      role: "Software Support Engineer",
-      image: "/anson.jpeg",
-      location: "India & International",
-    },
-    {
-      name: "Amal",
-      lastName: "Benny",
-      role: "Lead Developer",
-      image: "/amal.jpeg",
-      location: "Wayanad, Kerala",
-    },
-    {
-      name: "Aysha",
-      lastName: "Shermin",
-      role: "Software Developer",
-      image: "/aysha.jpeg",
-      location: "Wayanad, Kerala",
-    },
-    {
-      name: "Fathima",
-      lastName: "Nermin",
-      role: "Software Developer",
-      image: "/fathima.jpeg",
-      location: "Wayanad, Kerala",
-    },
-    {
-      name: "Ramshida",
-      lastName: "N",
-      role: "Software Support Engineer",
-      image: "/ramshida.jpeg",
-      location: "Wayanad, Kerala",
-    },
-    {
-      name: "Athira",
-      lastName: "Unnikrishnan",
-      role: "Digital Marketing Expert",
-      image: "/athi.jpeg",
-      location: "Wayanad, Kerala",
     },
   ];
 
@@ -239,7 +120,7 @@ export function TeamSection() {
   // Get current items
   const currentItems = teamMembers.slice(
     currentPage * itemsPerPage,
-    (currentPage + 1) * itemsPerPage
+    (currentPage + 1) * itemsPerPage,
   );
 
   // Main container variants for staggered animations
